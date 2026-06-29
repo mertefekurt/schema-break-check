@@ -1,0 +1,1 @@
+Removed required field customer_id from the response schema and changed enum values.
