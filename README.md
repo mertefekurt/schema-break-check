@@ -1,40 +1,33 @@
 # Schema Break Check
 
-Detect breaking changes in API and JSON schema diffs. In practice it is a narrow guardrail for records, samples, schemas, consent, and privacy review: one command, a concrete report, and very little ceremony.
+![Schema Break Check cover](assets/readme-cover.svg)
 
-<img src="assets/readme-cover.svg" alt="Schema Break Check cover" width="100%" />
+## Where it helps
 
-## Review checklist
+Schema Break Check is meant for quick pull-request checks around schema hygiene. It favors explicit rules over a bulky dashboard.
 
-- [ ] a required field appears to be removed (`removed-required-field`, high)
-- [ ] enum values appear to change (`enum-contract-change`, medium)
-- [ ] strict additionalProperties may reject clients (`strict-additional-properties`, low)
+| Detail | Value |
+| --- | --- |
+| Area | data quality |
+| Entry | `schema-break-check` |
+| Input | plain text |
+| Output | terminal findings, optional JSON |
 
-## Command path
+## Inspection line
+
+![Signal map](assets/readme-diagram.svg)
+
+| Signal | Level | What it flags | Fix direction |
+| --- | --- | --- | --- |
+| `removed-required-field` | high | a required field appears to be removed | Confirm backward compatibility or publish a versioned API change. |
+| `enum-contract-change` | medium | enum values appear to change | Check downstream parsers and update contract tests. |
+| `strict-additional-properties` | low | strict additionalProperties may reject clients | Verify examples and generated clients still serialize correctly. |
+
+## Try the fixture
 
 ```bash
 git clone https://github.com/mertefekurt/schema-break-check.git
 cd schema-break-check
-python -m venv .venv
-source .venv/bin/activate
 python -m pip install -e ".[dev]"
 schema-break-check examples/sample.txt
-schema-break-check examples/sample.txt --json
-```
-
-## Fixture worth keeping
-
-```text
-
-```
-
-## Files I look at first
-
-```text
-.github/        CI workflow
-examples/       sample inputs
-src/            package source
-tests/          test coverage
-.gitignore      project file
-pyproject.toml  package metadata
 ```
