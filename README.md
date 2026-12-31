@@ -1,5 +1,7 @@
 # schema-break-check
 
+This project is now part of [recordlint](https://github.com/mertefekurt/recordlint) as `recordlint check schema-break-check`. This repository is archived.
+
 Detect breaking changes in API and JSON schema diffs.
 
 It is a small command-line checker with no dependencies. Give it a file of short, plain-language records and it reports the ones that match a known problem.
